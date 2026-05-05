@@ -1,0 +1,207 @@
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans); background: #0a0a0f; color: #fff; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    background: rgba(10,10,15,0.95);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-size: 18px; font-weight: 500; letter-spacing: -0.3px; color: #fff; }
+  .logo span { color: #7c5cfc; }
+  .nav-cta {
+    background: #7c5cfc; color: #fff; border: none;
+    padding: 9px 20px; border-radius: 8px; font-size: 14px;
+    cursor: pointer; font-weight: 500;
+  }
+
+  .hero {
+    text-align: center; padding: 5rem 2rem 4rem;
+    max-width: 800px; margin: 0 auto;
+  }
+  .badge {
+    display: inline-block; background: rgba(124,92,252,0.15);
+    color: #a78bfa; font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    border: 0.5px solid rgba(124,92,252,0.3); margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 500; line-height: 1.15;
+    letter-spacing: -1px; margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: #7c5cfc; font-style: normal; }
+  .hero p {
+    font-size: 17px; color: rgba(255,255,255,0.6);
+    line-height: 1.7; max-width: 580px; margin: 0 auto 2rem;
+  }
+  .hero-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 2.2rem; }
+  .pill {
+    font-size: 13px; padding: 6px 14px; border-radius: 20px;
+    border: 0.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.04);
+  }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #7c5cfc; color: #fff; border: none;
+    padding: 14px 28px; border-radius: 10px; font-size: 16px;
+    cursor: pointer; font-weight: 500;
+  }
+  .btn-secondary {
+    background: transparent; color: #fff;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    padding: 14px 28px; border-radius: 10px; font-size: 16px;
+    cursor: pointer;
+  }
+
+  .section { padding: 4rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 13px; color: #7c5cfc; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.8rem;
+  }
+  .section h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500;
+    letter-spacing: -0.5px; margin-bottom: 2.5rem;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 1.4rem;
+  }
+  .service-icon {
+    width: 36px; height: 36px; background: rgba(124,92,252,0.15);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .service-icon svg { width: 18px; height: 18px; stroke: #a78bfa; fill: none; stroke-width: 1.5; }
+  .service-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.4rem; }
+  .service-card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  .booking-section {
+    padding: 4rem 2rem; max-width: 860px; margin: 0 auto;
+  }
+  .booking-header { text-align: center; margin-bottom: 2rem; }
+  .booking-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.5px; margin-bottom: 0.6rem; }
+  .booking-header p { color: rgba(255,255,255,0.55); font-size: 15px; }
+
+  .calendly-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-row {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    padding: 2rem; text-align: center;
+  }
+  .contact-item .label { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+  .contact-item a { color: #a78bfa; font-size: 15px; text-decoration: none; }
+
+  footer {
+    text-align: center; padding: 1.5rem;
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+    font-size: 13px; color: rgba(255,255,255,0.3);
+    margin-top: 2rem;
+  }
+
+  .divider { border: none; border-top: 0.5px solid rgba(255,255,255,0.07); margin: 0 2rem; }
+</style>
+
+<nav>
+  <div class="logo">Growth<span>Base</span> AI</div>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book a Call</button>
+</nav>
+
+<div class="hero">
+  <div class="badge">Done-For-You Lead Generation</div>
+  <h1>We fill your pipeline.<br><em>You close the deals.</em></h1>
+  <p>Paid ads that attract high-ticket clients. AI that books them into your calendar. You just show up and sell.</p>
+  <div class="hero-pills">
+    <span class="pill">Grow Your Business</span>
+    <span class="pill">100% Done-For-You</span>
+    <span class="pill">No Tire-Kicker Leads</span>
+  </div>
+  <div class="cta-row">
+    <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Your Free Strategy Call</button>
+    <button class="btn-secondary">Learn How It Works</button>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-label">What We Do</div>
+  <h2>Everything done for you.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 3h18v4H3z"/><path d="M3 10h18M3 17h18"/></svg>
+      </div>
+      <h3>Done-For-You Ad Campaigns</h3>
+      <p>We build and manage your paid ads to attract the right clients at scale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>AI Caller That Books 24/7</h3>
+      <p>Our AI follows up and books meetings into your calendar around the clock.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3>Qualified High-Ticket Leads</h3>
+      <p>Only serious, ready-to-buy prospects make it onto your calendar.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </div>
+      <h3>Weekly Performance Reports</h3>
+      <p>Transparent reporting so you always know what's working and what's next.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="booking-section" id="booking">
+  <div class="booking-header">
+    <div class="section-label" style="text-align:center">Book a Call</div>
+    <h2>Get qualified clients in 48 hours</h2>
+    <p>Pick a time below — we'll analyze your offer and build your done-for-you growth system.</p>
+  </div>
+  <div class="calendly-wrapper">
+    <div class="calendly-inline-widget" data-url="https://calendly.com/salvador-growth-automation/new-meeting?hide_event_type_details=1&hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div style="text-align:center; padding: 2.5rem 2rem 0;">
+  <div class="section-label">Contact</div>
+  <p style="color:rgba(255,255,255,0.4); font-size:14px; margin-bottom:1.2rem;">Or reach out directly</p>
+  <div class="contact-row">
+    <div class="contact-item">
+      <div class="label">Email</div>
+      <a href="mailto:Salvador@ssgrowthautomation.com">Salvador@ssgrowthautomation.com</a>
+    </div>
+    <div class="contact-item">
+      <div class="label">Phone</div>
+      <a href="tel:+17372124270">+1-737-212-4270</a>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 GrowthBase AI. All rights reserved.</footer>
